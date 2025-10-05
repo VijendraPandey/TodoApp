@@ -1,15 +1,14 @@
-import React from 'react'
 import { toast } from 'react-toastify';
+import { useContext } from 'react'
+import { todoContext } from './Wrapper'
 
-const Read = (props) => {
-
-  const todos = props.todos;
-  const setTodos = props.setTodos;
+const Read = () => {
+  const [todos, setTodos] = useContext(todoContext);
 
   const handleDelete = (id) => {
     const newTodos = todos.filter((todo)=>todo.id != id);
     setTodos(newTodos);
-    toast.error("Todo Deleted!"); 
+    toast.error("Todo Deleted!");cd 
   }
 
   const renderTodos = todos.map((todo)=>{
